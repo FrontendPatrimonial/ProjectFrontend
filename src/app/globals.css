@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* ===== TOKENS ===== */
+:root {
+  /* Claro (padrão) — ajuste HEX se quiser */
+  --primary: #2563eb;
+  --on-primary: #ffffff;
+
+  --bg: #f6f7f9;           /* background da página */
+  --fg: #171717;           /* texto */
+  --surface: #ffffff;      /* cards */
+  --surface-fg: #171717;
+  --muted: #f1f5f9;        /* blocos neutros */
+  --muted-fg: #6b7280;     /* texto auxiliar */
+  --border: #e5e7eb;
+
+  --danger: #ef4444;
+
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+
+  --shadow: 0 10px 30px rgba(0,0,0,.08);
+
+  /* Tipografia */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Escuro (opcional — quando <html class="dark">) */
+.dark {
+  --primary: #3b82f6;
+  --on-primary: #ffffff;
+
+  --bg: #0a0a0a;
+  --fg: #e5e7eb;
+  --surface: #111111;
+  --surface-fg: #e5e7eb;
+  --muted: #18181b;
+  --muted-fg: #a1a1aa;
+  --border: #27272a;
+
+  --danger: #ef4444;
+
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+/* ===== BASE ===== */
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== BRIDGE p/ utilitárias que você usa no JSX ===== */
+/* (Estas classes imitam as utilities que faríamos com @apply) */
+
+.card {
+  background: var(--surface);
+  color: var(--surface-fg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
+}
+
+.kpi {
+  background: var(--surface);
+  color: var(--surface-fg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 1rem 1.25rem; /* py-4 px-5 */
+}
+
+.badge-soft {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  background: var(--muted);
+  color: var(--muted-fg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  padding: .125rem .625rem; /* py-0.5 px-2.5 */
+  font-size: .75rem; /* text-xs */
+  line-height: 1rem;
+}
+
+.segmented {
+  display: inline-flex;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  padding: .25rem; /* p-1 */
+  gap: .25rem;
+}
+
+.segmented-btn {
+  appearance: none;
+  background: transparent;
+  color: var(--muted-fg);
+  border: none;
+  border-radius: calc(var(--r-pill) - 2px);
+  padding: .375rem .75rem; /* py-1.5 px-3 */
+  font-size: .875rem;      /* text-sm */
+  line-height: 1.25rem;
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+  cursor: pointer;
+}
+.segmented-btn:hover { color: var(--fg); }
+.segmented-btn--active {
+  background: var(--surface);
+  color: var(--surface-fg);
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+
+/* ===== Cores utilitárias mínimas (para textos “muted”) ===== */
+.text-muted-foreground { color: var(--muted-fg); }
+
+/* Opcional: borda sutil em divisores */
+.divide-border { border-color: var(--border); }
+
